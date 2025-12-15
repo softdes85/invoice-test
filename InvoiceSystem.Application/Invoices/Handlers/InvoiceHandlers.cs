@@ -5,11 +5,11 @@ using System.Threading.Tasks;
 using AutoMapper;
 using MediatR;
 using InvoiceSystem.Core.Entities;
-using InvoiceSystem.Core.Interfaces;
 using InvoiceSystem.Core.DTOs;
 using InvoiceSystem.Core.Common;
 using InvoiceSystem.Application.Invoices.Queries;
 using InvoiceSystem.Application.Invoices.Commands;
+using InvoiceSystem.Service.Interfaces;
 
 namespace InvoiceSystem.Application.Invoices.Handlers
 {

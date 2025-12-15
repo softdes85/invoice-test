@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using MediatR;
 using System;
 using System.Collections.Generic;
@@ -10,6 +11,7 @@ using InvoiceSystem.Core.Common;
 
 namespace InvoiceSystem.Api.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class InvoicesController : ControllerBase

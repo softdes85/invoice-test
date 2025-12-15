@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
-using InvoiceSystem.Core.Interfaces;
 using InvoiceSystem.Service;
+using InvoiceSystem.Service.Interfaces;
 
 namespace InvoiceSystem.Service
 {

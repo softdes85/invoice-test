@@ -5,7 +5,7 @@ using InvoiceSystem.Core.Entities;
 using InvoiceSystem.Core.DTOs;
 using InvoiceSystem.Core.Common;
 
-namespace InvoiceSystem.Core.Interfaces
+namespace InvoiceSystem.Service.Interfaces
 {
     public interface IInvoiceService
     {

@@ -2,9 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using InvoiceSystem.Core.Entities;
-using InvoiceSystem.Core.Interfaces;
 using InvoiceSystem.Core.DTOs;
 using InvoiceSystem.Core.Common;
+using InvoiceSystem.Service.Interfaces;
+using InvoiceSystem.Data.Repositories.Interfaces;
 
 namespace InvoiceSystem.Service
 {
@@ -40,6 +41,7 @@ namespace InvoiceSystem.Service
             }
             invoice.TotalAmount = total;
             invoice.CreatedAt = DateTime.UtcNow;
+            invoice.Date = invoice.Date.ToUniversalTime();
 
             return await _repository.AddAsync(invoice);
         }
@@ -56,6 +58,7 @@ namespace InvoiceSystem.Service
                 }
             }
             invoice.TotalAmount = total;
+            invoice.Date = invoice.Date.ToUniversalTime();
 
             await _repository.UpdateAsync(invoice);
         }

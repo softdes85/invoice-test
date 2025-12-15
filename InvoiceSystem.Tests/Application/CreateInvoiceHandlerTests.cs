@@ -8,7 +8,7 @@ using InvoiceSystem.Application.Invoices.Handlers;
 using InvoiceSystem.Application.Mappings;
 using InvoiceSystem.Core.DTOs;
 using InvoiceSystem.Core.Entities;
-using InvoiceSystem.Core.Interfaces;
+using InvoiceSystem.Service.Interfaces;
 using Moq;
 using Xunit;
 

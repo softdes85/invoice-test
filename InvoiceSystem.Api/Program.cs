@@ -2,6 +2,7 @@ using InvoiceSystem.Api.Middleware;
 using InvoiceSystem.Application;
 using InvoiceSystem.Data;
 using InvoiceSystem.Service;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +20,21 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddApplication();
 builder.Services.AddServiceLayer();
 builder.Services.AddInfrastructure(builder.Configuration);
+
+builder.Services.AddInfrastructure(builder.Configuration);
+
+// Add Authentication
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+}).AddJwtBearer(options =>
+{
+    options.Authority = $"https://{builder.Configuration["Auth0:Domain"]}/";
+    options.Audience = builder.Configuration["Auth0:Audience"];
+    
+
+});
 
 // Add CORS
 builder.Services.AddCors(options =>
@@ -47,6 +63,11 @@ app.UseHttpsRedirection();
 
 app.UseCors("AllowAll");
 
+app.UseCors("AllowAll");
+
+
+
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

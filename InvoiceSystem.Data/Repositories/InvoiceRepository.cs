@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using InvoiceSystem.Core.Entities;
-using InvoiceSystem.Core.Interfaces;
 using InvoiceSystem.Data.Data;
 using InvoiceSystem.Core.DTOs;
 using InvoiceSystem.Core.Common;
 using System.Linq;
+using InvoiceSystem.Data.Repositories.Interfaces;
 
 namespace InvoiceSystem.Data.Repositories
 {

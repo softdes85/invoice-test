@@ -1,9 +1,9 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using InvoiceSystem.Core.Interfaces;
 using InvoiceSystem.Data.Data;
 using InvoiceSystem.Data.Repositories;
+using InvoiceSystem.Data.Repositories.Interfaces;
 
 namespace InvoiceSystem.Data
 {

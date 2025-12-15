@@ -78,6 +78,8 @@ else
     private PagedResult<InvoiceDto>? pagedResult;
     private InvoiceSearchRequest searchRequest = new InvoiceSearchRequest();
 
+@inject InvoiceSystem.BlazorUI.Services.TokenProvider TokenProvider
+
     protected override async Task OnInitializedAsync()
     {
         await LoadInvoices();
