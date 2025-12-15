@@ -1,0 +1,130 @@
+@page "/invoices"
+@using InvoiceSystem.Core.DTOs
+@using InvoiceSystem.Core.Common
+@inject InvoiceSystem.BlazorUI.Services.InvoiceService InvoiceService
+@inject NavigationManager NavigationManager
+
+<h3>Invoices</h3>
+
+<div class="row mb-3 align-items-end">
+    <div class="col-md-3">
+        <label>Search</label>
+        <input type="text" class="form-control" placeholder="Search..." @bind="searchRequest.SearchTerm" />
+    </div>
+    <div class="col-md-3">
+        <label>From</label>
+        <input type="date" class="form-control" @bind="searchRequest.StartDate" />
+    </div>
+    <div class="col-md-3">
+        <label>To</label>
+        <input type="date" class="form-control" @bind="searchRequest.EndDate" />
+    </div>
+    <div class="col-md-3">
+        <button class="btn btn-primary me-2" @onclick="Search">Filter</button>
+        <button class="btn btn-secondary" @onclick="Clear">Clear</button>
+    </div>
+</div>
+
+<div class="mb-3">
+    <a href="/create-invoice" class="btn btn-success">Create New Invoice</a>
+</div>
+
+@if (pagedResult == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Invoice #</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Total Amount</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var invoice in pagedResult.Items)
+            {
+                <tr>
+                    <td>@invoice.InvoiceNumber</td>
+                    <td>@invoice.Date.ToShortDateString()</td>
+                    <td>@invoice.CustomerName</td>
+                    <td>@invoice.TotalAmount.ToString("C")</td>
+                    <td>
+                        <a href="/view-invoice/@invoice.Id" class="btn btn-info btn-sm">View</a>
+                        <a href="/edit-invoice/@invoice.Id" class="btn btn-warning btn-sm">Edit</a>
+                        <button class="btn btn-danger btn-sm" @onclick="() => DeleteInvoice(invoice.Id)">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            Page @pagedResult.Page of @pagedResult.TotalPages (Total: @pagedResult.TotalCount)
+        </div>
+        <div>
+            <button class="btn btn-secondary" disabled="@(searchRequest.Page == 1)" @onclick="PrevPage">Previous</button>
+            <button class="btn btn-secondary" disabled="@(searchRequest.Page >= pagedResult.TotalPages)" @onclick="NextPage">Next</button>
+        </div>
+    </div>
+}
+
+@code {
+    private PagedResult<InvoiceDto>? pagedResult;
+    private InvoiceSearchRequest searchRequest = new InvoiceSearchRequest();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadInvoices();
+    }
+
+    private async Task LoadInvoices()
+    {
+        pagedResult = await InvoiceService.GetInvoicesAsync(searchRequest);
+    }
+
+    private async Task Search()
+    {
+        searchRequest.Page = 1;
+        await LoadInvoices();
+    }
+
+    private async Task Clear()
+    {
+        searchRequest = new InvoiceSearchRequest();
+        await LoadInvoices();
+    }
+
+    private async Task NextPage()
+    {
+        if (searchRequest.Page < pagedResult?.TotalPages)
+        {
+            searchRequest.Page++;
+            await LoadInvoices();
+        }
+    }
+
+    private async Task PrevPage()
+    {
+        if (searchRequest.Page > 1)
+        {
+            searchRequest.Page--;
+            await LoadInvoices();
+        }
+    }
+
+    private async Task DeleteInvoice(Guid id)
+    {
+        var confirmed = true; // In a real app, show a confirmation dialog
+        if (confirmed)
+        {
+            await InvoiceService.DeleteInvoiceAsync(id);
+            await LoadInvoices();
+        }
+    }
+}

@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.pdb
+*.cache
+*.log
+logs/
+Logs/
+appsettings.Development.json
+properties/launchSettings.json
+.DS_Store
